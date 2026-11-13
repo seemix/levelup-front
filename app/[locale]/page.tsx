@@ -26,7 +26,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <Header />
             <Main loading={false} />
             <About content={content} />
-            <Services />
+            <Services locale={locale} />
             <Barbers barbers={docs} />
             <BookingSection />
             <Contacts />

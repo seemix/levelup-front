@@ -4,6 +4,7 @@ import type {
     BookingLocale,
     BookingPayload,
     BookingResult,
+    CancelInfo,
     DaysResponse,
     Quote,
     Selection,
@@ -41,3 +42,9 @@ export const getQuote = (selection: Selection, promoCode: string | null, certifi
     post<Quote>('/booking/quote', { ...selection, promoCode, certificateCode });
 
 export const createBooking = (payload: BookingPayload) => post<BookingResult>('/booking', payload);
+
+export const getCancelInfo = (token: string, locale: BookingLocale) =>
+    requestApi<CancelInfo>(`/booking/cancel/${encodeURIComponent(token)}?locale=${locale}`);
+
+export const cancelBookingByToken = (token: string) =>
+    requestApi<{ status: string }>(`/booking/cancel/${encodeURIComponent(token)}`, { method: 'POST' });

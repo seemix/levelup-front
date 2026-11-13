@@ -1,10 +1,10 @@
-type SingleService = {
-    id: number;
+export type CatalogService = {
+    id: string;
     name: string;
-    duration: number;
+    durationMinutes: number;
 };
-export type ServiceType = {
-    id: number;
-    icon: React.ReactNode;
-    services: SingleService[];
+
+export type ServiceGroup = {
+    id: string;
+    services: CatalogService[];
 };

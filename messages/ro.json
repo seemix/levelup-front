@@ -8,16 +8,6 @@
     "services": "serviciile",
     "barbers": "frizerii",
     "contacts": "contacte",
-    "haircutStyle": "Tunsoare & coafare ",
-    "beardTrim": "Modelarea bărbii",
-    "haircutBeardTrim": "Tunsoare & modelarea bărbii (complex)",
-    "shave": "Bărbierit",
-    "beardTinting": "Camuflarea bărbiei",
-    "royalShave": "Bărbierit regal",
-    "faceWaxing1": "Epilare cu ceară (1 zonă)",
-    "faceWaxing3": "Epilare cu ceară ( 3 zone, complexă)",
-    "hairStyling": "Coafură",
-    "minutes": "min",
     "address": "Adresa",
     "streetNumber": "Bălţi, Decebal 142",
     "phone": "Telefon",
@@ -124,6 +114,21 @@
             "cancelLink": "Link pentru anularea programării",
             "bookAgain": "Programare nouă"
         }
+    },
+    "cancel": {
+        "title": "Anularea programării",
+        "loading": "Se încarcă…",
+        "retry": "Reîncercați",
+        "date": "Data și ora",
+        "barber": "Bărbier",
+        "service": "Serviciu",
+        "location": "Salon",
+        "cancelButton": "Anulează programarea",
+        "cancelling": "Se anulează…",
+        "cancelled": "Programarea a fost anulată.",
+        "notActive": "Această programare nu mai este activă.",
+        "tooLate": "Programarea poate fi anulată online cu cel puțin {hours} h înainte de începere. Sunați-ne:",
+        "home": "La pagina principală"
     },
     "errors": {
         "VALIDATION_ERROR": "Verificați datele introduse.",

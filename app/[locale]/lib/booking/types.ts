@@ -115,3 +115,15 @@ export type BookingResult = {
     total: number;
     cancelToken: string;
 };
+
+/** `GET /booking/cancel/:token` (spec §6.1). */
+export type CancelInfo = {
+    start: string;
+    end: string;
+    status: string;
+    barber: { name: string };
+    service: { name: string };
+    location: { name: string; address: string | null; phone: string | null };
+    clientCancelMinHours: number;
+    canCancel: boolean;
+};

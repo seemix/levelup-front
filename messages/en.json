@@ -8,16 +8,6 @@
     "services": "services",
     "barbers": "barbers",
     "contacts": "contacts",
-    "haircutStyle": "Haircut & Style",
-    "beardTrim": "Beard trim",
-    "haircutBeardTrim": "Haircut & beard trim",
-    "shave": "Shave",
-    "beardTinting": "Beard tinting",
-    "royalShave": "Royal shave",
-    "faceWaxing1": "Face waxing (1 area)",
-    "faceWaxing3": "Face waxing (3 areas)",
-    "hairStyling": "Hair Styling",
-    "minutes": "min",
     "address": "Address",
     "streetNumber": "Balti, Decebal 142",
     "phone": "Phone",
@@ -124,6 +114,21 @@
             "cancelLink": "Link to cancel the booking",
             "bookAgain": "Book again"
         }
+    },
+    "cancel": {
+        "title": "Cancel booking",
+        "loading": "Loading…",
+        "retry": "Retry",
+        "date": "Date and time",
+        "barber": "Barber",
+        "service": "Service",
+        "location": "Salon",
+        "cancelButton": "Cancel booking",
+        "cancelling": "Cancelling…",
+        "cancelled": "The booking has been cancelled.",
+        "notActive": "This booking is no longer active.",
+        "tooLate": "You can cancel online at least {hours} h before the start. Please call us:",
+        "home": "Back to home"
     },
     "errors": {
         "VALIDATION_ERROR": "Please check the entered data.",
