@@ -4,8 +4,11 @@ export const assets = {
     languages: ['RU', 'EN', 'RO'],
     currency: 'MDL',
     frontendUrl: 'https://levelupbalti.com',
-    backendUrl: 'https://admin.levelupbalti.com',
-    apiUrl: 'https://admin.levelupbalti.com/api',
+    // NEXT_PUBLIC_BACKEND_URL / NEXT_PUBLIC_API_URL override the production backend (e.g. http://localhost:3000)
+    backendUrl: process.env.NEXT_PUBLIC_BACKEND_URL ?? 'https://admin.levelupbalti.com',
+    apiUrl: process.env.NEXT_PUBLIC_API_URL ?? 'https://admin.levelupbalti.com/api',
+    // `easyweek` (default): booking buttons open the EasyWeek widget; `native`: they open the booking section
+    bookingProvider: process.env.NEXT_PUBLIC_BOOKING_PROVIDER === 'native' ? 'native' : 'easyweek',
 };
 export const animation = {
     initial: 'hidden',

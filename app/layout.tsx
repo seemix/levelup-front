@@ -1,5 +1,6 @@
 import { Inter, Oswald } from 'next/font/google';
 
+import { assets } from '@/app/[locale]/assets';
 import ScrollHandler from '@/app/[locale]/components/ScrollHandler/ScrollHandler';
 import Slider from '@/app/[locale]/components/Slider/Slider';
 import { fetchApi } from '@/app/[locale]/lib/api';
@@ -29,7 +30,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 <ScrollHandler />
                 <Slider slides={docs} />
                 {children}
-                <EasyWeekWidget />
+                {assets.bookingProvider === 'easyweek' && <EasyWeekWidget />}
             </body>
         </html>
     );

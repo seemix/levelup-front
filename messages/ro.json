@@ -27,5 +27,129 @@
     "ourServices": "Serviciile noastre",
     "ourBarbers": "Frizerii noştrii",
     "ourContacts": "Contacte",
-    "makeAppointment": "Faceţi o programare"
+    "makeAppointment": "Faceţi o programare",
+    "booking": {
+        "loading": "Se încarcă…",
+        "retry": "Reîncearcă",
+        "disabled": "Programarea online nu este disponibilă momentan. Sunați-ne și vă programăm telefonic.",
+        "back": "Înapoi",
+        "next": "Continuă",
+        "progress": "Pașii programării",
+        "stepOf": "Pasul {current} din {total}",
+        "minutes": "{count} min",
+        "priceFrom": "de la {price}",
+        "steps": {
+            "location": "Salon",
+            "barber": "Frizer",
+            "service": "Serviciu",
+            "extras": "Suplimentar",
+            "datetime": "Data și ora",
+            "phone": "Telefon",
+            "details": "Datele dvs.",
+            "summary": "Confirmare"
+        },
+        "location": {
+            "title": "Alegeți salonul"
+        },
+        "barber": {
+            "title": "Alegeți frizerul",
+            "any": "Orice frizer liber",
+            "anyHint": "Vă alegem primul specialist liber"
+        },
+        "service": {
+            "title": "Alegeți serviciul"
+        },
+        "extras": {
+            "title": "Servicii suplimentare",
+            "hint": "Puteți alege mai multe sau puteți sări peste acest pas."
+        },
+        "datetime": {
+            "title": "Alegeți data și ora",
+            "pickDay": "Zilele disponibile sunt active în calendar.",
+            "pickTime": "Ore disponibile pentru {date}",
+            "noDays": "Momentan nu există ore libere. Încercați alt frizer sau alt serviciu.",
+            "noSlots": "Pentru această zi nu au mai rămas ore libere. Alegeți altă zi.",
+            "prevMonth": "Luna precedentă",
+            "nextMonth": "Luna următoare"
+        },
+        "phone": {
+            "title": "Telefonul dvs.",
+            "label": "Număr de telefon",
+            "placeholder": "069 123 456",
+            "hint": "De exemplu: 069 123 456 sau +373 69 123 456"
+        },
+        "details": {
+            "title": "Datele dvs.",
+            "firstName": "Prenume",
+            "lastName": "Nume",
+            "email": "Email",
+            "optional": "opțional",
+            "emailHint": "Indicați emailul dacă doriți confirmare și memento pe email."
+        },
+        "validation": {
+            "required": "Câmp obligatoriu",
+            "email": "Introduceți un email valid",
+            "tooLong": "Cel mult {max} caractere"
+        },
+        "summary": {
+            "title": "Verificați programarea",
+            "location": "Salon",
+            "barber": "Frizer",
+            "service": "Serviciu",
+            "extras": "Suplimentar",
+            "date": "Data și ora",
+            "client": "Nume",
+            "phone": "Telefon",
+            "promoCode": "Cod promoțional",
+            "certificateCode": "Certificat",
+            "apply": "Aplică",
+            "subtotal": "Cost",
+            "discount": "Reducere cu cod promoțional",
+            "total": "Total",
+            "certificateCover": "Achitat cu certificat",
+            "toPay": "De plată în salon",
+            "priceFromNote": "Prețul exact depinde de frizerul care va fi desemnat.",
+            "confirm": "Programează-mă",
+            "submitting": "Se trimite…",
+            "fix": {
+                "datetime": "Alege altă oră",
+                "phone": "Corectează numărul"
+            }
+        },
+        "success": {
+            "title": "Sunteți programat!",
+            "text": "{name}, vă așteptăm la ora stabilită.",
+            "emailSent": "Confirmarea a fost trimisă la {email}.",
+            "cancelHint": "Programarea poate fi anulată online cu cel puțin {hours} h înainte de începere. Păstrați linkul de mai jos.",
+            "cancelLink": "Link pentru anularea programării",
+            "bookAgain": "Programare nouă"
+        }
+    },
+    "errors": {
+        "VALIDATION_ERROR": "Verificați datele introduse.",
+        "PHONE_INVALID": "Introduceți un număr de telefon valid.",
+        "RATE_LIMITED": "Prea multe cereri. Așteptați puțin și încercați din nou.",
+        "BOOKING_REJECTED": "Programarea nu a putut fi trimisă. Reîncărcați pagina și încercați din nou.",
+        "BOOKING_DISABLED": "Programarea online nu este disponibilă momentan.",
+        "LOCATION_NOT_FOUND": "Salonul nu a fost găsit. Reîncărcați pagina.",
+        "BARBER_NOT_FOUND": "Frizerul nu este disponibil. Alegeți altul.",
+        "SERVICE_NOT_FOUND": "Serviciul nu este disponibil. Alegeți altul.",
+        "EXTRA_NOT_FOUND": "Serviciul suplimentar nu este disponibil.",
+        "EXTRA_NOT_APPLICABLE": "Acest serviciu suplimentar nu se potrivește serviciului ales.",
+        "SLOT_TAKEN": "Această oră tocmai a fost ocupată. Alegeți alta.",
+        "SLOT_UNAVAILABLE": "Această oră nu este disponibilă. Alegeți alta.",
+        "PROMO_NOT_FOUND": "Codul promoțional nu a fost găsit.",
+        "PROMO_EXPIRED": "Codul promoțional a expirat.",
+        "PROMO_LIMIT": "Codul promoțional a fost deja epuizat.",
+        "PROMO_CLIENT_LIMIT": "Ați folosit deja acest cod promoțional.",
+        "PROMO_NOT_APPLICABLE": "Codul promoțional nu se aplică serviciilor alese.",
+        "CERTIFICATE_NOT_FOUND": "Certificatul nu a fost găsit.",
+        "ACTIVE_BOOKINGS_LIMIT": "Aveți deja numărul maxim de programări active. Sunați-ne.",
+        "TOKEN_INVALID": "Linkul nu este valid.",
+        "CANCEL_NOT_ALLOWED": "Această programare nu poate fi anulată.",
+        "CANCEL_TOO_LATE": "Programarea nu mai poate fi anulată online. Sunați-ne.",
+        "NETWORK_ERROR": "Nu există conexiune cu serverul. Verificați internetul și încercați din nou.",
+        "INTERNAL_ERROR": "Ceva nu a funcționat. Încercați mai târziu.",
+        "UNKNOWN": "Ceva nu a funcționat. Încercați mai târziu."
+    }
 }

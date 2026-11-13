@@ -4,6 +4,8 @@ import About from '@/app/[locale]/components/About/About';
 import ArrowUp from '@/app/[locale]/components/ArrowUp/ArrowUp';
 import Barbers from '@/app/[locale]/components/Barbers/Barbers';
 import type { BarberType } from '@/app/[locale]/components/Barbers/barberType';
+import BookingProvider from '@/app/[locale]/components/Booking/BookingProvider';
+import BookingSection from '@/app/[locale]/components/Booking/BookingSection';
 import Contacts from '@/app/[locale]/components/Contacts/Contacts';
 import Footer from '@/app/[locale]/components/Footer/Footer';
 import Header from '@/app/[locale]/components/Header/Header';
@@ -20,15 +22,16 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     ]);
 
     return (
-        <>
+        <BookingProvider>
             <Header />
             <Main loading={false} />
             <About content={content} />
             <Services />
             <Barbers barbers={docs} />
+            <BookingSection />
             <Contacts />
             <Footer />
             <ArrowUp />
-        </>
+        </BookingProvider>
     );
 }

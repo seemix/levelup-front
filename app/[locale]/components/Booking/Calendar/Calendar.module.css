@@ -1,0 +1,78 @@
+.calendar {
+    width: 100%;
+    max-width: 380px;
+    margin: 0 auto 10px;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.month {
+    font-family: var(--font-oswald), sans-serif;
+    font-size: 18px;
+    text-transform: capitalize;
+    color: var(--light_gray);
+}
+
+.arrow {
+    width: 44px;
+    margin: 0;
+    padding: 0;
+    font-size: 24px;
+    background: transparent;
+    color: var(--orange);
+}
+
+.arrow:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+
+.weekday {
+    text-align: center;
+    font-size: 13px;
+    color: var(--dark_gray);
+    text-transform: capitalize;
+    padding: 4px 0;
+}
+
+.day {
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    letter-spacing: 0;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--light_gray);
+}
+
+.day:disabled {
+    background: transparent;
+    color: rgba(255, 255, 255, 0.25);
+    cursor: default;
+}
+
+.day:not(:disabled):hover {
+    background: rgba(255, 190, 11, 0.25);
+}
+
+.selected,
+.selected:not(:disabled):hover {
+    background: var(--orange);
+    color: var(--black);
+}
+
+@media screen and (max-width: 400px) {
+    .grid {
+        gap: 2px;
+    }
+}

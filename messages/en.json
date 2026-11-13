@@ -27,5 +27,129 @@
     "ourServices": "Our Services",
     "ourBarbers": "Our Barbers",
     "ourContacts": "Contacts",
-    "makeAppointment": "Make an appointment"
+    "makeAppointment": "Make an appointment",
+    "booking": {
+        "loading": "Loading…",
+        "retry": "Try again",
+        "disabled": "Online booking is temporarily unavailable. Call us and we will book you by phone.",
+        "back": "Back",
+        "next": "Next",
+        "progress": "Booking steps",
+        "stepOf": "Step {current} of {total}",
+        "minutes": "{count} min",
+        "priceFrom": "from {price}",
+        "steps": {
+            "location": "Salon",
+            "barber": "Barber",
+            "service": "Service",
+            "extras": "Extras",
+            "datetime": "Date & time",
+            "phone": "Phone",
+            "details": "Your details",
+            "summary": "Confirmation"
+        },
+        "location": {
+            "title": "Choose a salon"
+        },
+        "barber": {
+            "title": "Choose a barber",
+            "any": "Any available barber",
+            "anyHint": "We will pick the first free specialist"
+        },
+        "service": {
+            "title": "Choose a service"
+        },
+        "extras": {
+            "title": "Additional services",
+            "hint": "You can pick several or skip this step."
+        },
+        "datetime": {
+            "title": "Choose date and time",
+            "pickDay": "Available days are enabled in the calendar.",
+            "pickTime": "Times for {date}",
+            "noDays": "There are no free slots soon. Try another barber or service.",
+            "noSlots": "No free time left on this day. Choose another day.",
+            "prevMonth": "Previous month",
+            "nextMonth": "Next month"
+        },
+        "phone": {
+            "title": "Your phone",
+            "label": "Phone number",
+            "placeholder": "069 123 456",
+            "hint": "For example: 069 123 456 or +373 69 123 456"
+        },
+        "details": {
+            "title": "Your details",
+            "firstName": "First name",
+            "lastName": "Last name",
+            "email": "Email",
+            "optional": "optional",
+            "emailHint": "Add your email if you want a confirmation and a reminder by mail."
+        },
+        "validation": {
+            "required": "Required field",
+            "email": "Enter a valid email",
+            "tooLong": "At most {max} characters"
+        },
+        "summary": {
+            "title": "Check your booking",
+            "location": "Salon",
+            "barber": "Barber",
+            "service": "Service",
+            "extras": "Extras",
+            "date": "Date & time",
+            "client": "Name",
+            "phone": "Phone",
+            "promoCode": "Promo code",
+            "certificateCode": "Gift certificate",
+            "apply": "Apply",
+            "subtotal": "Price",
+            "discount": "Promo code discount",
+            "total": "Total",
+            "certificateCover": "Paid by certificate",
+            "toPay": "To pay at the salon",
+            "priceFromNote": "The exact price depends on the barber who will be assigned.",
+            "confirm": "Book",
+            "submitting": "Sending…",
+            "fix": {
+                "datetime": "Choose another time",
+                "phone": "Fix the number"
+            }
+        },
+        "success": {
+            "title": "You are booked!",
+            "text": "{name}, we are waiting for you at the scheduled time.",
+            "emailSent": "A confirmation was sent to {email}.",
+            "cancelHint": "You can cancel online at least {hours} h before the start. Keep the link below.",
+            "cancelLink": "Link to cancel the booking",
+            "bookAgain": "Book again"
+        }
+    },
+    "errors": {
+        "VALIDATION_ERROR": "Please check the entered data.",
+        "PHONE_INVALID": "Enter a valid phone number.",
+        "RATE_LIMITED": "Too many requests. Wait a little and try again.",
+        "BOOKING_REJECTED": "The booking could not be sent. Reload the page and try again.",
+        "BOOKING_DISABLED": "Online booking is temporarily unavailable.",
+        "LOCATION_NOT_FOUND": "The salon was not found. Reload the page.",
+        "BARBER_NOT_FOUND": "This barber is unavailable. Choose another one.",
+        "SERVICE_NOT_FOUND": "This service is unavailable. Choose another one.",
+        "EXTRA_NOT_FOUND": "This additional service is unavailable.",
+        "EXTRA_NOT_APPLICABLE": "This additional service does not fit the chosen service.",
+        "SLOT_TAKEN": "This time has just been taken. Choose another one.",
+        "SLOT_UNAVAILABLE": "This time is unavailable. Choose another one.",
+        "PROMO_NOT_FOUND": "Promo code not found.",
+        "PROMO_EXPIRED": "The promo code has expired.",
+        "PROMO_LIMIT": "The promo code has been used up.",
+        "PROMO_CLIENT_LIMIT": "You have already used this promo code.",
+        "PROMO_NOT_APPLICABLE": "The promo code does not apply to the chosen services.",
+        "CERTIFICATE_NOT_FOUND": "Certificate not found.",
+        "ACTIVE_BOOKINGS_LIMIT": "You already have the maximum number of active bookings. Please call us.",
+        "TOKEN_INVALID": "The link is not valid.",
+        "CANCEL_NOT_ALLOWED": "This booking cannot be cancelled.",
+        "CANCEL_TOO_LATE": "It is too late to cancel online. Please call us.",
+        "NETWORK_ERROR": "No connection to the server. Check your internet and try again.",
+        "INTERNAL_ERROR": "Something went wrong. Please try later.",
+        "UNKNOWN": "Something went wrong. Please try later."
+    }
 }
