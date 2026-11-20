@@ -3,34 +3,23 @@ import { fetchApi } from '@/app/[locale]/lib/api';
 import SingleServiceCard from './SingleServiceCard/SingleServiceCard';
 import type { CatalogService, ServiceGroup } from './serviceType';
 
-type CategoryDoc = { id: string; name: string };
-type ServiceDoc = { id: string; name: string; durationMinutes: number; category?: string | null };
+type ServiceDoc = { id: string; name: string; durationMinutes: number };
 
-const NO_CATEGORY = 'none';
+/** Cards on the landing page: active services (sorted by `order` on the server) split evenly. */
+const MAX_CARDS = 3;
 
-/** Active services grouped by active categories (both sorted by `order` on the server). */
 async function loadGroups(locale: string): Promise<ServiceGroup[]> {
     try {
-        const [categories, services] = await Promise.all([
-            fetchApi<{ docs: CategoryDoc[] }>(
-                `/service-categories?locale=${locale}&depth=0&limit=0&sort=order&where[active][equals]=true&select[name]=true`,
-            ),
-            fetchApi<{ docs: ServiceDoc[] }>(
-                `/services?locale=${locale}&depth=0&limit=0&sort=order&where[active][equals]=true&select[name]=true&select[durationMinutes]=true&select[category]=true`,
-            ),
-        ]);
-
-        const byCategory = new Map<string, CatalogService[]>();
-        for (const { id, name, durationMinutes, category } of services.docs) {
-            const key = category ?? NO_CATEGORY;
-            byCategory.set(key, [...(byCategory.get(key) ?? []), { id, name, durationMinutes }]);
-        }
-
-        const ids = [...categories.docs.map((item) => item.id), NO_CATEGORY];
-        return ids.flatMap((id) => {
-            const items = byCategory.get(id);
-            return items?.length ? [{ id, services: items }] : [];
-        });
+        const { docs } = await fetchApi<{ docs: ServiceDoc[] }>(
+            `/services?locale=${locale}&depth=0&limit=0&sort=order&where[active][equals]=true&select[name]=true&select[durationMinutes]=true`,
+        );
+        const services: CatalogService[] = docs.map(({ id, name, durationMinutes }) => ({ id, name, durationMinutes }));
+        const cards = Math.min(MAX_CARDS, services.length);
+        const size = Math.ceil(services.length / Math.max(cards, 1));
+        return Array.from({ length: cards }, (_, index) => ({
+            id: String(index),
+            services: services.slice(index * size, (index + 1) * size),
+        })).filter((group) => group.services.length > 0);
     } catch {
         return [];
     }

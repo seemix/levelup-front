@@ -12,7 +12,7 @@ import { blockAnimation } from '@/app/[locale]/components/Services/SingleService
 import type { ServiceGroup } from '@/app/[locale]/components/Services/serviceType';
 import css from './SingleServiceCard.module.css';
 
-// Categories come from the CMS, the card icon is picked by position.
+// The card icon is picked by position.
 const ICONS = [ImScissors, GiRazor, TfiBrushAlt];
 
 export default function SingleServiceCard({ group, index }: { group: ServiceGroup; index: number }) {

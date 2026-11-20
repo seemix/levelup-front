@@ -27,7 +27,6 @@ export type ConfigService = {
     id: string;
     name: string;
     description: string | null;
-    category: string | null;
     price: number;
     durationMinutes: number;
     priceFrom: number | null;
@@ -57,7 +56,6 @@ export type BookingConfig = {
         onlineBookingEnabled: boolean;
     };
     locations: ConfigLocation[];
-    categories: { id: string; name: string }[];
     services: ConfigService[];
     extras: ConfigExtra[];
     barbers: ConfigBarber[];
