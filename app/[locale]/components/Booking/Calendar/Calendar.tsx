@@ -1,10 +1,13 @@
 'use client';
 
+import { motion } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
 
+import { animation } from '@/app/[locale]/assets';
 import { toLocalDate } from '@/app/[locale]/lib/booking/format';
 import type { BookingLocale } from '@/app/[locale]/lib/booking/types';
+import { monthAnimation, optionAnimation } from '../animations';
 import css from './Calendar.module.css';
 
 type Props = {
@@ -48,7 +51,7 @@ export default function Calendar({ locale, days, from, to, value, onChange }: Pr
     const dayLabel = new Intl.DateTimeFormat(locale, { dateStyle: 'full', timeZone: 'UTC' });
 
     return (
-        <div className={css.calendar}>
+        <motion.div className={css.calendar} {...animation} custom={0} variants={optionAnimation}>
             <div className={css.header}>
                 <button
                     type='button'
@@ -70,7 +73,7 @@ export default function Calendar({ locale, days, from, to, value, onChange }: Pr
                     ›
                 </button>
             </div>
-            <div className={css.grid}>
+            <motion.div key={month} className={css.grid} initial='hidden' animate='visible' variants={monthAnimation}>
                 {weekdays.map((name) => (
                     <span key={name} className={css.weekday}>
                         {name}
@@ -97,7 +100,7 @@ export default function Calendar({ locale, days, from, to, value, onChange }: Pr
                         </button>
                     );
                 })}
-            </div>
-        </div>
+            </motion.div>
+        </motion.div>
     );
 }

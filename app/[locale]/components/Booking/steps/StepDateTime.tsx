@@ -1,13 +1,17 @@
 'use client';
 
+import { motion } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 
+import { animation } from '@/app/[locale]/assets';
+import Loader from '@/app/[locale]/components/Loader/Loader';
 import { getDays, getSlots } from '@/app/[locale]/lib/booking/client';
 import { errorMessage } from '@/app/[locale]/lib/booking/errors';
 import { formatLocalDate } from '@/app/[locale]/lib/booking/format';
 import { toSelection } from '@/app/[locale]/lib/booking/state';
 import type { DaysResponse, Slot } from '@/app/[locale]/lib/booking/types';
+import { slotAnimation } from '../animations';
 import css from '../Booking.module.css';
 import Calendar from '../Calendar/Calendar';
 import StepNav from '../StepNav';
@@ -65,7 +69,7 @@ export default function StepDateTime({ locale, state, apply, back }: StepProps) 
                     {errorMessage(te, daysError)}
                 </p>
             )}
-            {!days && !daysError && <p className={css.muted}>{t('loading')}</p>}
+            {!days && !daysError && <Loader contained />}
             {days && days.days.length === 0 && <p className={css.muted}>{t('datetime.noDays')}</p>}
             {days && days.days.length > 0 && (
                 <>
@@ -92,12 +96,12 @@ export default function StepDateTime({ locale, state, apply, back }: StepProps) 
                             {errorMessage(te, slotsError)}
                         </p>
                     )}
-                    {!slots && !slotsError && <p className={css.muted}>{t('loading')}</p>}
+                    {!slots && !slotsError && <Loader contained />}
                     {slots && slots.length === 0 && <p className={css.muted}>{t('datetime.noSlots')}</p>}
                     {slots && slots.length > 0 && (
                         <ul className={css.slots}>
-                            {slots.map((slot) => (
-                                <li key={slot.start}>
+                            {slots.map((slot, index) => (
+                                <motion.li key={slot.start} {...animation} custom={index} variants={slotAnimation}>
                                     <button
                                         type='button'
                                         className={`${css.slot} ${state.start === slot.start ? css.option_selected : ''}`}
@@ -106,7 +110,7 @@ export default function StepDateTime({ locale, state, apply, back }: StepProps) 
                                     >
                                         {slot.time}
                                     </button>
-                                </li>
+                                </motion.li>
                             ))}
                         </ul>
                     )}

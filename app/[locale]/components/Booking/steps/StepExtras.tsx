@@ -1,9 +1,12 @@
 'use client';
 
+import { motion } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 
+import { animation } from '@/app/[locale]/assets';
 import { formatMoney } from '@/app/[locale]/lib/booking/format';
 import { extrasFor } from '@/app/[locale]/lib/booking/selectors';
+import { optionAnimation } from '../animations';
 import css from '../Booking.module.css';
 import StepNav from '../StepNav';
 import type { StepProps } from './types';
@@ -23,10 +26,10 @@ export default function StepExtras({ config, locale, state, apply, back }: StepP
             <h3 className={css.title}>{t('extras.title')}</h3>
             <p className={css.muted}>{t('extras.hint')}</p>
             <ul className={css.list}>
-                {options.map(({ extra, offer }) => {
+                {options.map(({ extra, offer }, index) => {
                     const selected = state.extras.includes(extra.id);
                     return (
-                        <li key={extra.id}>
+                        <motion.li key={extra.id} {...animation} custom={index} variants={optionAnimation}>
                             <button
                                 type='button'
                                 className={`${css.option} ${selected ? css.option_selected : ''}`}
@@ -48,7 +51,7 @@ export default function StepExtras({ config, locale, state, apply, back }: StepP
                                         : `+${formatMoney(offer.price, locale)}`}
                                 </span>
                             </button>
-                        </li>
+                        </motion.li>
                     );
                 })}
             </ul>

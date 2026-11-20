@@ -1,10 +1,12 @@
 'use client';
 
+import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 
-import { assets } from '@/app/[locale]/assets';
+import { animation, assets } from '@/app/[locale]/assets';
 import { ANY_BARBER, barbersAt } from '@/app/[locale]/lib/booking/selectors';
+import { optionAnimation } from '../animations';
 import css from '../Booking.module.css';
 import StepNav from '../StepNav';
 import type { StepProps } from './types';
@@ -15,13 +17,14 @@ export default function StepBarber({ config, state, apply, back, isFirst }: Step
     const t = useTranslations('booking');
     if (!state.location) return null;
     const barbers = barbersAt(config, state.location);
+    const offset = barbers.length > 1 ? 1 : 0; // "Any barber" takes index 0
 
     return (
         <>
             <h3 className={css.title}>{t('barber.title')}</h3>
             <ul className={css.list}>
                 {barbers.length > 1 && (
-                    <li>
+                    <motion.li {...animation} custom={0} variants={optionAnimation}>
                         <button
                             type='button'
                             className={`${css.option} ${state.barber === ANY_BARBER ? css.option_selected : ''}`}
@@ -33,10 +36,10 @@ export default function StepBarber({ config, state, apply, back, isFirst }: Step
                                 <span className={css.option_meta}>{t('barber.anyHint')}</span>
                             </span>
                         </button>
-                    </li>
+                    </motion.li>
                 )}
-                {barbers.map((barber) => (
-                    <li key={barber.id}>
+                {barbers.map((barber, index) => (
+                    <motion.li key={barber.id} {...animation} custom={index + offset} variants={optionAnimation}>
                         <button
                             type='button'
                             className={`${css.option} ${state.barber === barber.id ? css.option_selected : ''}`}
@@ -57,7 +60,7 @@ export default function StepBarber({ config, state, apply, back, isFirst }: Step
                                 {barber.position && <span className={css.option_meta}>{barber.position}</span>}
                             </span>
                         </button>
-                    </li>
+                    </motion.li>
                 ))}
             </ul>
             <StepNav onBack={isFirst ? undefined : back} />

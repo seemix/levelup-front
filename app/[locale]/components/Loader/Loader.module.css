@@ -3,7 +3,20 @@
     left: 50%;
     transform: translate(-50%, -50%);
     position: fixed;
+    width: 80px;
+    height: 80px;
     z-index: 3;
+}
+
+.loader_contained {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: 80px;
+    height: 80px;
+    margin: 24px auto;
+    z-index: 1;
 }
 
 .loader {
@@ -64,9 +77,10 @@
     background: rgba(255, 255, 255, 0);
     border-top: solid 5px transparent;
     border-radius: 100%;
+    box-sizing: border-box;
     width: 80px;
     height: 80px;
-    display: inline-block;
+    display: block;
     z-index: 21;
 }
 

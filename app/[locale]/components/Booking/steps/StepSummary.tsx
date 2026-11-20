@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 
+import Loader from '@/app/[locale]/components/Loader/Loader';
 import { createBooking, getQuote } from '@/app/[locale]/lib/booking/client';
 import { errorMessage, stepForError } from '@/app/[locale]/lib/booking/errors';
 import { formatLocalDate, formatMoney } from '@/app/[locale]/lib/booking/format';
@@ -175,7 +176,7 @@ export default function StepSummary({ config, locale, state, apply, goTo, back, 
                     {errorMessage(te, loadError)}
                 </p>
             )}
-            {!quote && !loadError && <p className={css.muted}>{t('loading')}</p>}
+            {!quote && !loadError && <Loader contained />}
             {quote && (
                 <dl className={css.totals}>
                     {quote.promoDiscount > 0 && (

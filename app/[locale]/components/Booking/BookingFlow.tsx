@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { scrollToBooking } from '@/app/[locale]/components/Booking/BookingProvider';
+import Loader from '@/app/[locale]/components/Loader/Loader';
 import { getBookingConfig } from '@/app/[locale]/lib/booking/client';
 import { errorMessage } from '@/app/[locale]/lib/booking/errors';
 import {
@@ -63,7 +64,7 @@ export default function BookingFlow() {
     if (!config) {
         return (
             <div className={`card ${css.panel}`}>
-                <p className={css.muted}>{t('loading')}</p>
+                <Loader contained />
             </div>
         );
     }
