@@ -62,7 +62,6 @@ export default function MobileMenu({ open, onClose }: Props) {
                                         to={item.to}
                                         smooth={true}
                                         duration={800}
-                                        offset={-10}
                                         onClick={() => {
                                             window.history.pushState(null, '', `#${item.to}`);
                                             onClose();

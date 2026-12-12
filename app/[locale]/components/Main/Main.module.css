@@ -26,6 +26,6 @@
 
 @media screen and (max-width: 1024px) {
     .slider_welcome {
-        padding: calc(96px + 12dvh) 16px calc(var(--mobile_bar_height) + env(safe-area-inset-bottom) + 7dvh);
+        padding: calc(80px + 12dvh) 16px calc(var(--mobile_bar_height) + env(safe-area-inset-bottom) + 7dvh);
     }
 }

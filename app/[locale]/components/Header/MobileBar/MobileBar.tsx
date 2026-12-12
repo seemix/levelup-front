@@ -18,7 +18,7 @@ export default function MobileBar({ openMenu, toggleMenu, closeMenu }: Props) {
 
     return (
         <div className={css.bar}>
-            <ContactLinks onNavigate={closeMenu} />
+            <ContactLinks onNavigate={closeMenu} offset={0} />
             <div className={css.controls}>
                 <LanguagePicker placement={'top'} />
                 <button

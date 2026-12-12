@@ -9,6 +9,7 @@
     backdrop-filter: blur(2px);
     color: var(--light_gray);
     font-family: var(--font-heading), var(--font-heading-fallback), sans-serif;
+    font-size-adjust: var(--font-heading-adjust);
     font-size: clamp(18px, 5vw, 24px);
     font-weight: 400;
     letter-spacing: 0.04em;

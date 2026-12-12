@@ -8,6 +8,7 @@
 .caption_top_line h4 {
     color: var(--orange);
     font-family: var(--font-heading), var(--font-heading-fallback), sans-serif;
+    font-size-adjust: var(--font-heading-adjust);
     font-weight: 400;
     text-transform: uppercase;
     letter-spacing: 0.08em;

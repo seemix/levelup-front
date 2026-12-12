@@ -11,6 +11,7 @@
     display: block;
     padding: 8px 0;
     font-family: var(--font-heading), var(--font-heading-fallback), sans-serif;
+    font-size-adjust: var(--font-heading-adjust);
     font-size: 15px;
     font-weight: 400;
     letter-spacing: 2px;

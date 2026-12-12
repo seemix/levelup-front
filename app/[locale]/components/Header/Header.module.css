@@ -44,7 +44,7 @@
     .header_wrapper.scroll {
         position: absolute;
         justify-content: center;
-        height: 96px;
+        height: 80px;
         background-color: var(--black);
         box-shadow: none;
     }
