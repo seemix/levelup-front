@@ -1,4 +1,4 @@
-import { Inter, Oswald, Unbounded } from 'next/font/google';
+import { Montserrat, Oswald, Unbounded } from 'next/font/google';
 import localFont from 'next/font/local';
 
 import { assets } from '@/app/[locale]/assets';
@@ -8,11 +8,10 @@ import { fetchApi } from '@/app/[locale]/lib/api';
 import type { Slide } from '@/app/[locale]/types/slide.type';
 import EasyWeekWidget from '@/app/EasyWeekWidget';
 
-const inter = Inter({
-    subsets: ['latin', 'cyrillic'],
-    weight: '400',
+const montserrat = Montserrat({
+    subsets: ['latin', 'latin-ext', 'cyrillic'],
     display: 'swap',
-    variable: '--font-inter',
+    variable: '--font-montserrat',
 });
 
 // Etude Noire has Cyrillic, but no Ă/Ș/Ț: a similar wide geometric font fills in those glyphs.
@@ -49,7 +48,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
     return (
         <html lang={'ru'}>
-            <body className={`${inter.variable} ${oswald.variable} ${etudeNoire.variable} ${headingFallback.variable}`}>
+            <body className={`${montserrat.variable} ${oswald.variable} ${etudeNoire.variable} ${headingFallback.variable}`}>
                 <ScrollHandler />
                 <Slider slides={docs} />
                 {children}
