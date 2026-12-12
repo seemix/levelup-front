@@ -1,4 +1,4 @@
-import { Inter, Oswald } from 'next/font/google';
+import { Inter, Oswald, Unbounded } from 'next/font/google';
 import localFont from 'next/font/local';
 
 import ScrollHandler from '@/app/[locale]/components/ScrollHandler/ScrollHandler';
@@ -14,7 +14,16 @@ const inter = Inter({
     variable: '--font-inter',
 });
 
-// Etude Noire has Cyrillic, but no Ă/Ș/Ț — the browser takes those glyphs from the fallback
+// Etude Noire has Cyrillic, but no Ă/Ș/Ț: a similar wide geometric font fills in those glyphs.
+// Only latin-ext and no preload — the file is fetched only when such a letter is on the page.
+const headingFallback = Unbounded({
+    subsets: ['latin-ext'],
+    weight: ['300', '400', '500'],
+    display: 'swap',
+    preload: false,
+    variable: '--font-heading-fallback',
+});
+
 const etudeNoire = localFont({
     src: [
         { path: './[locale]/fonts/Etude Noire Light.ttf', weight: '300', style: 'normal' },
@@ -22,6 +31,8 @@ const etudeNoire = localFont({
         { path: './[locale]/fonts/Etude Noire Medium.ttf', weight: '500', style: 'normal' },
     ],
     display: 'swap',
+    // no generated Arial fallback: it has Ă/Ș/Ț and would win over --font-heading-fallback
+    adjustFontFallback: false,
     variable: '--font-heading',
 });
 
@@ -37,7 +48,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
     return (
         <html lang={'ru'}>
-            <body className={`${inter.variable} ${oswald.variable} ${etudeNoire.variable}`}>
+            <body className={`${inter.variable} ${oswald.variable} ${etudeNoire.variable} ${headingFallback.variable}`}>
                 <ScrollHandler />
                 <Slider slides={docs} />
                 {children}
