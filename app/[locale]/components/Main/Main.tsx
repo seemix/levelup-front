@@ -5,7 +5,7 @@ import WelcomeHeader from './WelcomeHeader/WelcomeHeader';
 export default function Main({ loading }: { loading: boolean }) {
     return (
         <section id={'top'} className={css.hero}>
-            <div className={css.overlay}>
+            {/*<div className={css.overlay}>*/}
                 <div className={css.slider_welcome}>
                     {!loading && (
                         <>
@@ -14,7 +14,7 @@ export default function Main({ loading }: { loading: boolean }) {
                         </>
                     )}
                 </div>
-            </div>
+            {/*</div>*/}
         </section>
     );
 }

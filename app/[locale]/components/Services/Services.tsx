@@ -29,7 +29,6 @@ export default async function Services({ locale }: { locale: string }) {
     const groups = await loadGroups(locale);
     return (
         <section id={'services'}>
-            <div className={'overlay'} />
             <SectionHeader caption={'ourServices'} />
             <div className={'cards_wrapper'}>
                 {groups.map((group, index) => (

@@ -1,11 +1,11 @@
+/* dark title straight over the photo (no overlay in Slider) */
 .welcome h1 {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 0.15em;
     margin: 0;
-    color: var(--light_gray);
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+    color: #2a1e16;
     line-height: 1.15;
     text-transform: uppercase;
     text-wrap: balance;
@@ -23,10 +23,13 @@
     letter-spacing: 0.01em;
 }
 
-/* mobile mockup: dark title over the bright vertical photo */
-@media screen and (max-width: 1024px) {
-    .welcome h1 {
-        color: #2a1e16;
-        text-shadow: none;
+/* phones: larger, still one line per row (the longest rows fit up to ~5.8vw) */
+@media screen and (max-width: 767px) {
+    .greeting {
+        font-size: clamp(18px, 5.3vw, 40px);
+    }
+
+    .name {
+        font-size: clamp(19px, 5.6vw, 56px);
     }
 }
