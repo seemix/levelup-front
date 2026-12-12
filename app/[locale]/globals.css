@@ -5,6 +5,8 @@
     --dark_gray: #c5c4c4;
     --orange: #ffbe0b;
     --mobile_bar_height: 64px;
+    /* Etude Noire is larger than the old fonts: scale it (and its Ă/Ș/Ț fallback) to this cap height */
+    --font-heading-adjust: cap-height 0.6;
     color: var(--light_gray);
 }
 
@@ -40,13 +42,10 @@ h3,
 h4,
 h5 {
     text-align: center;
-    font-family: var(--font-oswald), sans-serif;
-    color: var(--light_gray);
-}
-
-h1,
-h2 {
     font-family: var(--font-heading), var(--font-heading-fallback), sans-serif;
+    font-size-adjust: var(--font-heading-adjust);
+    font-weight: 400;
+    color: var(--light_gray);
 }
 
 h1 {
@@ -145,6 +144,11 @@ iframe {
 }
 
 @media screen and (max-width: 1024px) {
+    /* the header is not fixed here: no room for it above the sections */
+    section {
+        padding-top: 0;
+    }
+
     /* the fixed bottom bar must not cover the end of the page */
     body {
         padding-bottom: calc(var(--mobile_bar_height) + env(safe-area-inset-bottom));

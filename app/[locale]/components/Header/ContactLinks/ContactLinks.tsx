@@ -8,7 +8,8 @@ import { assets } from '@/app/[locale]/assets';
 import css from './ContactLinks.module.css';
 
 // Instagram, call and «show on map» (scrolls to the contacts section with the map)
-export default function ContactLinks({ onNavigate }: { onNavigate?: () => void }) {
+// `offset`: the desktop header is fixed and covers the top of the section, the mobile one is not
+export default function ContactLinks({ onNavigate, offset = -10 }: { onNavigate?: () => void; offset?: number }) {
     const t = useTranslations();
 
     return (
@@ -31,7 +32,7 @@ export default function ContactLinks({ onNavigate }: { onNavigate?: () => void }
                 to={'contacts'}
                 smooth={true}
                 duration={800}
-                offset={-10}
+                offset={offset}
                 onClick={() => {
                     window.history.pushState(null, '', '#contacts');
                     onNavigate?.();

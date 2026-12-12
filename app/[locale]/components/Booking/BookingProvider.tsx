@@ -7,9 +7,13 @@ import { assets } from '@/app/[locale]/assets';
 
 export const BOOKING_SECTION_ID = 'booking';
 
-/** The same smooth scroll as the menu links (`Menu.tsx`). */
+/** The same smooth scroll as the menu links: `Menu.tsx` on desktop, `MobileMenu.tsx` on mobile (no fixed header there). */
 export const scrollToBooking = () =>
-    scroller.scrollTo(BOOKING_SECTION_ID, { smooth: true, duration: 800, offset: -10 });
+    scroller.scrollTo(BOOKING_SECTION_ID, {
+        smooth: true,
+        duration: 800,
+        offset: window.matchMedia('(max-width: 1024px)').matches ? 0 : -10,
+    });
 
 type BookingContextValue = {
     /** `true` with `NEXT_PUBLIC_BOOKING_PROVIDER=native`: the buttons open the booking section. */

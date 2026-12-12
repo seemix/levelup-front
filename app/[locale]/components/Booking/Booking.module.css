@@ -18,7 +18,9 @@
 
 .title {
     color: var(--light_gray);
-    font-family: var(--font-oswald), sans-serif;
+    font-family: var(--font-heading), var(--font-heading-fallback), sans-serif;
+    font-size-adjust: var(--font-heading-adjust);
+    font-weight: 400;
     font-size: 22px;
     text-align: center;
     margin: 0 0 14px;
