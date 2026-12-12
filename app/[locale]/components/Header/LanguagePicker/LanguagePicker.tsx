@@ -10,9 +10,11 @@ import { useChangeLanguage } from './useChangeLanguage';
 
 type Props = {
     placement: 'top' | 'bottom';
+    /** desktop header over the hero is transparent — the list follows it */
+    transparent?: boolean;
 };
 
-export default function LanguagePicker({ placement }: Props) {
+export default function LanguagePicker({ placement, transparent = false }: Props) {
     const t = useTranslations();
     const { language, otherLanguages, changeLanguage } = useChangeLanguage();
     const [open, setOpen] = useState(false);
@@ -47,7 +49,7 @@ export default function LanguagePicker({ placement }: Props) {
             <AnimatePresence>
                 {open && (
                     <motion.ul
-                        className={`${css.list} ${placement === 'top' ? css.list_top : css.list_bottom}`}
+                        className={`${css.list} ${placement === 'top' ? css.list_top : css.list_bottom} ${transparent ? css.list_transparent : ''}`}
                         variants={languagesAnimation}
                         custom={direction}
                         initial={'hidden'}
