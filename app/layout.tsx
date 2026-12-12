@@ -3,6 +3,8 @@ import localFont from 'next/font/local';
 
 import ScrollHandler from '@/app/[locale]/components/ScrollHandler/ScrollHandler';
 import Slider from '@/app/[locale]/components/Slider/Slider';
+import { fetchApi } from '@/app/[locale]/lib/api';
+import type { Slide } from '@/app/[locale]/types/slide.type';
 import EasyWeekWidget from '@/app/EasyWeekWidget';
 
 const montserrat = Montserrat({
@@ -40,12 +42,24 @@ const oswald = Oswald({
     variable: '--font-oswald',
 });
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+// a backend outage must not take the whole site down: no slides, just the dark background
+async function getSlides(): Promise<Slide[]> {
+    try {
+        const { docs } = await fetchApi<{ docs: Slide[] }>('/slides');
+        return docs ?? [];
+    } catch {
+        return [];
+    }
+}
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+    const slides = await getSlides();
+
     return (
         <html lang={'ru'}>
             <body className={`${montserrat.variable} ${oswald.variable} ${etudeNoire.variable} ${headingFallback.variable}`}>
                 <ScrollHandler />
-                <Slider />
+                <Slider slides={slides} />
                 {children}
                 <EasyWeekWidget />
             </body>
