@@ -90,6 +90,8 @@ a {
 }
 
 section {
+    /* entrance animations shift elements sideways; they must not widen the page */
+    overflow-x: clip;
     background-color: var(--light_gray);
     border-bottom: 2px solid var(--light_gray);
     padding-top: 85px;
@@ -110,6 +112,7 @@ section {
 }
 
 .cards_wrapper {
+    max-width: 100%;
     display: flex;
     justify-content: center;
     column-gap: 10px;
@@ -141,7 +144,7 @@ iframe {
     cursor: pointer;
 }
 
-@media screen and (max-width: 800px) {
+@media screen and (max-width: 1024px) {
     /* the fixed bottom bar must not cover the end of the page */
     body {
         padding-bottom: calc(var(--mobile_bar_height) + env(safe-area-inset-bottom));

@@ -1,13 +1,15 @@
 'use client';
 
 import { AnimatePresence, motion } from 'framer-motion';
+import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
-import { FaArrowUp } from 'react-icons/fa';
+import { PiArrowUpBold } from 'react-icons/pi';
 
 import { arrowUpAnimation } from '@/app/[locale]/components/ArrowUp/animations';
 import css from './ArrowUp.module.css';
 
 export default function ArrowUp() {
+    const t = useTranslations();
     const [isVisible, setIsVisible] = useState(false);
 
     useEffect(() => {
@@ -33,7 +35,9 @@ export default function ArrowUp() {
         <AnimatePresence>
             {isVisible && (
                 <motion.button
+                    type={'button'}
                     className={css.arrow_up}
+                    aria-label={t('toTop')}
                     onClick={scrollToTop}
                     variants={arrowUpAnimation}
                     initial={'hidden'}
@@ -42,7 +46,7 @@ export default function ArrowUp() {
                     whileHover={'hover'}
                     whileTap={'tap'}
                 >
-                    <FaArrowUp size={'.8em'} />
+                    <PiArrowUpBold />
                 </motion.button>
             )}
         </AnimatePresence>

@@ -1,40 +1,55 @@
-.menu_wrapper {
-    letter-spacing: 0;
-    font-weight: 600;
-    text-transform: uppercase;
-    line-height: 70px;
-}
-
 .navigation {
-    letter-spacing: 0;
-    font-size: 0.8rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    line-height: 70px;
     display: flex;
-    gap: 30px;
-}
-
-.navigation li {
+    gap: 28px;
+    margin: 0;
+    padding: 0;
     list-style: none;
-    text-align: center;
 }
 
 .nav_link {
-    --s: 0.15em;
-    text-decoration: none;
-    cursor: pointer;
-    padding: 25px 0;
-    text-align: center;
+    position: relative;
+    display: block;
+    padding: 8px 0;
+    font-family: var(--font-jura), sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
     color: var(--light_gray);
-    background:
-        linear-gradient(90deg, var(--light_gray) 50%, #000 0) calc(100% - var(--_p, 0%)) / 200% 100%,
-        linear-gradient(var(--light_gray) 0 0) 0% 100% / var(--_p, 0%) var(--s) no-repeat;
-    -webkit-background-clip: text, padding-box;
-    background-clip: text, padding-box;
-    transition: 0.4s;
+    cursor: pointer;
+    transition: color 0.3s ease-in-out;
+}
+
+.nav_link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 2px;
+    width: 100%;
+    height: 2px;
+    background-color: var(--orange);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s ease-in-out;
 }
 
 .nav_link:hover {
-    --_p: 100%;
+    color: var(--orange);
+}
+
+.nav_link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* five items + contacts + language do not fit next to the centred logo on narrow desktops */
+@media screen and (max-width: 1150px) {
+    .navigation {
+        gap: 18px;
+    }
+
+    .nav_link {
+        font-size: 13px;
+        letter-spacing: 1px;
+    }
 }

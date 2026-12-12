@@ -1,3 +1,7 @@
+.hero {
+    padding-top: 0;
+}
+
 .overlay {
     width: 100%;
     height: 100dvh;
@@ -7,54 +11,21 @@
     left: 0;
 }
 
+/* title under the logo bar, the booking button near the bottom of the screen */
 .slider_welcome {
-    top: 60%;
-    left: 50%;
-    transform: translate(-50%, -50%);
     position: absolute;
-    justify-content: space-between;
-    height: 30dvh;
-    align-items: center;
+    inset: 0;
+    z-index: 1;
     display: flex;
     flex-direction: column;
-    z-index: 1;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    padding: calc(96px + 14dvh) 16px 12dvh;
 }
 
-@media screen and (max-width: 800px) {
-    /* mobile hero: title under the logo bar, the button just above the bottom bar */
+@media screen and (max-width: 1024px) {
     .slider_welcome {
-        inset: 0;
-        transform: none;
-        width: 100%;
-        height: auto;
-        box-sizing: border-box;
         padding: calc(96px + 12dvh) 16px calc(var(--mobile_bar_height) + env(safe-area-inset-bottom) + 7dvh);
-    }
-}
-
-@media screen and (max-width: 800px) {
-    .hero {
-        padding-top: 0;
-    }
-}
-
-@media screen and (max-width: 800px) {
-    /* outlined booking button over the hero photo (the footer keeps the filled one) */
-    .slider_welcome > button {
-        min-height: 0;
-        height: auto;
-        margin: 0;
-        padding: 8px 18px 7px;
-        border: 2px solid var(--light_gray);
-        border-radius: 8px;
-        background-color: rgba(var(--black_rgb), 0.15);
-        backdrop-filter: blur(2px);
-        color: var(--light_gray);
-        font-family: var(--font-jura), sans-serif;
-        font-size: clamp(20px, 6vw, 26px);
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        line-height: 1.1;
-        text-transform: uppercase;
     }
 }
