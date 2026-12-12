@@ -4,6 +4,7 @@
     --light_gray: #f4f4f4;
     --dark_gray: #c5c4c4;
     --orange: #ffbe0b;
+    --mobile_bar_height: 64px;
     color: var(--light_gray);
 }
 
@@ -43,6 +44,11 @@ h5 {
     color: var(--light_gray);
 }
 
+h1,
+h2 {
+    font-family: var(--font-jura), sans-serif;
+}
+
 h1 {
     font-weight: 400;
     letter-spacing: 0.02em;
@@ -50,8 +56,9 @@ h1 {
 
 h2 {
     font-size: calc(28px + (32 - 28) * ((100vw - 767px) / (1920 - 767)));
-    font-weight: 400;
-    letter-spacing: 0.02em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
     margin-bottom: 20px;
     margin-top: 10px;
     z-index: 1;
@@ -132,6 +139,13 @@ iframe {
     font: inherit;
     color: inherit;
     cursor: pointer;
+}
+
+@media screen and (max-width: 800px) {
+    /* the fixed bottom bar must not cover the end of the page */
+    body {
+        padding-bottom: calc(var(--mobile_bar_height) + env(safe-area-inset-bottom));
+    }
 }
 
 .swiper-button-next,

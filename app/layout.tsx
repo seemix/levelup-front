@@ -1,4 +1,4 @@
-import { Inter, Oswald } from 'next/font/google';
+import { Inter, Jura, Oswald } from 'next/font/google';
 
 import ScrollHandler from '@/app/[locale]/components/ScrollHandler/ScrollHandler';
 import Slider from '@/app/[locale]/components/Slider/Slider';
@@ -13,6 +13,13 @@ const inter = Inter({
     variable: '--font-inter',
 });
 
+const jura = Jura({
+    subsets: ['latin', 'cyrillic'],
+    weight: ['300', '400', '500', '600', '700'],
+    display: 'swap',
+    variable: '--font-jura',
+});
+
 const oswald = Oswald({
     subsets: ['latin', 'cyrillic'],
     weight: ['300', '400', '500', '600', '700'],
@@ -25,7 +32,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
     return (
         <html lang={'ru'}>
-            <body className={`${inter.variable} ${oswald.variable}`}>
+            <body className={`${inter.variable} ${oswald.variable} ${jura.variable}`}>
                 <ScrollHandler />
                 <Slider slides={docs} />
                 {children}

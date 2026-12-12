@@ -7,6 +7,10 @@
 
 .caption_top_line h4 {
     color: var(--orange);
+    font-family: var(--font-jura), sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
     margin-top: 10px;
     z-index: 1;
 }

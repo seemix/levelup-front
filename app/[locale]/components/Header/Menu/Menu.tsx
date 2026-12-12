@@ -1,28 +1,18 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import type { Dispatch, SetStateAction } from 'react';
 import { Link } from 'react-scroll';
 
 import css from './Menu.module.css';
 import { menuItems } from './menuItems';
 
-type Props = {
-    openMenu: boolean;
-    setOpenMenu: Dispatch<SetStateAction<boolean>>;
-};
-
-export default function Menu({ openMenu, setOpenMenu }: Props) {
+// Desktop navigation; on mobile the menu is MobileMenu, opened from the bottom bar.
+export default function Menu() {
     const t = useTranslations();
-
-    const handleScroll = (id: string) => {
-        window.history.pushState(null, '', `${id}`);
-        setOpenMenu(false);
-    };
 
     return (
         <nav>
-            <ul className={openMenu ? `${css.navigation} ${css.open}` : css.navigation}>
+            <ul className={css.navigation}>
                 {menuItems.map((item) => (
                     <li key={item.id}>
                         <Link
@@ -30,11 +20,11 @@ export default function Menu({ openMenu, setOpenMenu }: Props) {
                             duration={800}
                             offset={-10}
                             to={item.to}
+                            href={`#${item.to}`}
                             onClick={() => {
-                                handleScroll(`#${item.to}`);
+                                window.history.pushState(null, '', `#${item.to}`);
                             }}
                             className={css.nav_link}
-                            aria-label={item.name}
                         >
                             {t(item.name)}
                         </Link>

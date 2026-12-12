@@ -1,20 +1,21 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { FaInstagram } from 'react-icons/fa';
 
 import { assets } from '@/app/[locale]/assets';
-import BurgerButton from './BurgerButton/BurgerButton';
 import css from './Header.module.css';
 import LanguageSwitcher from './LanguageSwitcher/LanguageSwitcher';
 import Menu from './Menu/Menu';
+import MobileBar from './MobileBar/MobileBar';
+import MobileMenu from './MobileMenu/MobileMenu';
 
 export default function Header() {
     const [openMenu, setOpenMenu] = useState(false);
     const [scroll, setScroll] = useState(false);
-    const clickMenu = () => {
-        setOpenMenu((prevState) => !prevState);
-    };
+
+    const toggleMenu = useCallback(() => setOpenMenu((prev) => !prev), []);
+    const closeMenu = useCallback(() => setOpenMenu(false), []);
 
     useEffect(() => {
         const handleScroll = () => {
@@ -32,35 +33,28 @@ export default function Header() {
     }, []);
 
     return (
-        <header className={!scroll ? css.header_wrapper : `${css.header_wrapper} ${css.scroll}`}>
-            <div className={css.logo} />
-            <div className={css.lang_switcher_wrapper}>
-                <div>
+        <>
+            {/* desktop: fixed top bar with navigation; mobile: only the logo above the hero */}
+            <header className={!scroll ? css.header_wrapper : `${css.header_wrapper} ${css.scroll}`}>
+                <div className={css.logo} />
+                <div className={`${css.lang_switcher_wrapper} ${css.desktop_only}`}>
                     <a
                         className={css.insta_link}
                         href={assets.instagramUrl}
                         target={'_blank'}
                         rel={'noreferrer'}
-                        aria-label={'instagram'}
+                        aria-label={'Instagram'}
                     >
                         <FaInstagram size={'2em'} />
                     </a>
-                </div>
-                <div>
                     <LanguageSwitcher scroll={scroll} />
                 </div>
-            </div>
-            <button type={'button'} style={{ all: 'unset', cursor: 'pointer' }}>
-                <Menu openMenu={openMenu} setOpenMenu={setOpenMenu} />
-            </button>
-            <button
-                className={`button_reset ${css.burger_button}`}
-                onClick={clickMenu}
-                type={'button'}
-                aria-label={'menu-button'}
-            >
-                <BurgerButton openMenu={openMenu} />
-            </button>
-        </header>
+                <div className={css.desktop_only}>
+                    <Menu />
+                </div>
+            </header>
+            <MobileMenu open={openMenu} onClose={closeMenu} />
+            <MobileBar openMenu={openMenu} toggleMenu={toggleMenu} closeMenu={closeMenu} />
+        </>
     );
 }

@@ -1,8 +1,12 @@
 {
     "lang": "RO",
     "book": "REZERVĂ!",
-    "welcome": "Bun venit la barbershop",
+    "welcome": "Bun venit la",
     "barbershop": "Barbershop",
+    "menu": "Meniu",
+    "callUs": "Sună-ne",
+    "showOnMap": "Arată pe hartă",
+    "language": "Limba",
     "about": "Despre noi",
     "main": "acasă",
     "services": "serviciile",
