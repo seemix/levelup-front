@@ -42,9 +42,10 @@
 }
 
 .list {
+    --item_padding_x: 16px;
     position: absolute;
-    left: 50%;
-    translate: -50% 0;
+    /* item text starts exactly under the current language */
+    left: calc(-1 * var(--item_padding_x));
     z-index: 1;
     margin: 0;
     padding: 6px 0;
@@ -67,5 +68,5 @@
 }
 
 .item {
-    padding: 8px 16px 8px 19px;
+    padding: 8px var(--item_padding_x);
 }
