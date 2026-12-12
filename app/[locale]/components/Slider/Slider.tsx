@@ -8,47 +8,29 @@ import 'swiper/css/effect-fade';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 
-import { animation, assets } from '@/app/[locale]/assets';
+import { animation } from '@/app/[locale]/assets';
+import desktopImage from '@/app/[locale]/assets/desktop.webp';
+import mobileImage from '@/app/[locale]/assets/mobile.webp';
 import { slideAppearAnimation } from '@/app/[locale]/components/Slider/animations';
 import { swiperSettings } from '@/app/[locale]/components/Slider/swiperSettings';
-import type { Slide } from '@/app/[locale]/types/slide.type';
 import css from './Slider.module.css';
 
-export default function Slider({ slides }: { slides: Slide[] }) {
-    const { backendUrl } = assets;
+// TODO: temporary until the backend is up — return the slides from /slides (image + verticalImage).
+export default function Slider() {
     return (
         <main className={css.slider_container}>
-            <div className={css.overlay} />
-            {slides && (
-                <motion.div {...animation} variants={slideAppearAnimation}>
-                    <Swiper {...swiperSettings}>
-                        {slides?.map((slide) => (
-                            <SwiperSlide key={slide.id} className={css.image_container}>
-                                <div className={css.mobile_only}>
-                                    <Image
-                                        src={`${backendUrl}${slide.verticalImage.url}`}
-                                        alt={slide.verticalImage.alt}
-                                        placeholder={'blur'}
-                                        blurDataURL={slide.verticalImage.blurHash}
-                                        fill
-                                        className={css.pic}
-                                    />
-                                </div>
-                                <div className={css.desktop_only}>
-                                    <Image
-                                        src={`${backendUrl}${slide.image.url}`}
-                                        alt={slide.image.alt}
-                                        placeholder={'blur'}
-                                        blurDataURL={slide.image.blurHash}
-                                        fill
-                                        className={css.pic}
-                                    />
-                                </div>
-                            </SwiperSlide>
-                        ))}
-                    </Swiper>
-                </motion.div>
-            )}
+            <motion.div {...animation} variants={slideAppearAnimation}>
+                <Swiper {...swiperSettings}>
+                    <SwiperSlide className={css.image_container}>
+                        <div className={css.mobile_only}>
+                            <Image src={mobileImage} alt='' placeholder='blur' fill priority className={css.pic} />
+                        </div>
+                        <div className={css.desktop_only}>
+                            <Image src={desktopImage} alt='' placeholder='blur' fill priority className={css.pic} />
+                        </div>
+                    </SwiperSlide>
+                </Swiper>
+            </motion.div>
         </main>
     );
 }

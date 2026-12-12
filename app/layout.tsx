@@ -3,8 +3,6 @@ import localFont from 'next/font/local';
 
 import ScrollHandler from '@/app/[locale]/components/ScrollHandler/ScrollHandler';
 import Slider from '@/app/[locale]/components/Slider/Slider';
-import { fetchApi } from '@/app/[locale]/lib/api';
-import type { Slide } from '@/app/[locale]/types/slide.type';
 import EasyWeekWidget from '@/app/EasyWeekWidget';
 
 const montserrat = Montserrat({
@@ -42,14 +40,12 @@ const oswald = Oswald({
     variable: '--font-oswald',
 });
 
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
-    const { docs } = await fetchApi<{ docs: Slide[] }>('/slides');
-
+export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (
         <html lang={'ru'}>
             <body className={`${montserrat.variable} ${oswald.variable} ${etudeNoire.variable} ${headingFallback.variable}`}>
                 <ScrollHandler />
-                <Slider slides={docs} />
+                <Slider />
                 {children}
                 <EasyWeekWidget />
             </body>
