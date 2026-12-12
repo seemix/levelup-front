@@ -11,7 +11,7 @@
     left: 0;
 }
 
-/* title under the logo bar, the booking button near the bottom of the screen */
+/* title a little below the logo bar, the booking button near the bottom of the screen */
 .slider_welcome {
     position: absolute;
     inset: 0;
@@ -21,11 +21,11 @@
     align-items: center;
     justify-content: space-between;
     box-sizing: border-box;
-    padding: calc(80px + 14dvh) 16px 30dvh;
+    padding: calc(80px + 18dvh) 16px 30dvh;
 }
 
 @media screen and (max-width: 1024px) {
     .slider_welcome {
-        padding: calc(80px + 12dvh) 16px calc(var(--mobile_bar_height) + env(safe-area-inset-bottom) + 7dvh);
+        padding: calc(80px + 15dvh) 16px calc(var(--mobile_bar_height) + env(safe-area-inset-bottom) + 7dvh);
     }
 }
