@@ -12,9 +12,10 @@ export default function WelcomeHeader() {
     return (
         <div className={css.welcome}>
             <motion.h1 {...animation} custom={0} variants={headerAnimation}>
-                {t('welcome')}
-                <br />
-                {assets.barbershopName}
+                <span className={css.greeting}>{t('welcome')}</span>
+                <span className={css.name}>
+                    {assets.barbershopName} {t('barbershop')}
+                </span>
             </motion.h1>
         </div>
     );

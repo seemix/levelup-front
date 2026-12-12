@@ -2,6 +2,13 @@
     background-color: var(--orange);
     position: fixed;
     bottom: 20px;
+    z-index: 10;
     right: 20px;
     padding: 15px;
+}
+
+@media screen and (max-width: 800px) {
+    .arrow_up {
+        bottom: calc(var(--mobile_bar_height) + env(safe-area-inset-bottom) + 16px);
+    }
 }
