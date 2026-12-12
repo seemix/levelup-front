@@ -51,7 +51,7 @@
     line-height: 14px;
     margin-top: 0;
     margin-bottom: 15px;
-    font-family: "Inter", sans-serif;
+    font-family: var(--font-montserrat), sans-serif;
 }
 
 @media screen and (max-width: 800px) {
