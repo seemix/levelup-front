@@ -49,7 +49,7 @@
     color: var(--orange);
 }
 
-@media screen and (min-width: 801px) {
+@media screen and (min-width: 1025px) {
     .backdrop,
     .panel {
         display: none;

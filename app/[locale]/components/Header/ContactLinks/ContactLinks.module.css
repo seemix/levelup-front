@@ -1,0 +1,19 @@
+.links {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.link {
+    display: flex;
+    color: var(--light_gray);
+    font-size: 28px;
+    cursor: pointer;
+    transition: color 0.2s ease-in-out;
+}
+
+@media (hover: hover) {
+    .link:hover {
+        color: var(--orange);
+    }
+}

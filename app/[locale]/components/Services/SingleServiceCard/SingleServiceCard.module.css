@@ -8,7 +8,9 @@
 }
 
 .service_card {
-    width: 340px;
+    box-sizing: border-box;
+    width: 380px;
+    max-width: calc(100vw - 20px);
     padding: 20px;
     margin: 10px;
 }

@@ -1,13 +1,35 @@
+/* same look as the booking button */
 .arrow_up {
-    background-color: var(--orange);
     position: fixed;
+    right: 20px;
     bottom: 20px;
     z-index: 10;
-    right: 20px;
-    padding: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin: 0;
+    padding: 0;
+    border: 2px solid var(--light_gray);
+    border-radius: 8px;
+    background-color: rgba(var(--black_rgb), 0.35);
+    backdrop-filter: blur(2px);
+    color: var(--light_gray);
+    font-size: 24px;
+    transition:
+        color 0.2s ease-in-out,
+        border-color 0.2s ease-in-out;
 }
 
-@media screen and (max-width: 800px) {
+@media (hover: hover) {
+    .arrow_up:hover {
+        border-color: var(--orange);
+        color: var(--orange);
+    }
+}
+
+@media screen and (max-width: 1024px) {
     .arrow_up {
         bottom: calc(var(--mobile_bar_height) + env(safe-area-inset-bottom) + 16px);
     }

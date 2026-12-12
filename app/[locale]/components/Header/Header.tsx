@@ -1,11 +1,10 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { FaInstagram } from 'react-icons/fa';
 
-import { assets } from '@/app/[locale]/assets';
+import ContactLinks from './ContactLinks/ContactLinks';
 import css from './Header.module.css';
-import LanguageSwitcher from './LanguageSwitcher/LanguageSwitcher';
+import LanguagePicker from './LanguagePicker/LanguagePicker';
 import Menu from './Menu/Menu';
 import MobileBar from './MobileBar/MobileBar';
 import MobileMenu from './MobileMenu/MobileMenu';
@@ -18,10 +17,7 @@ export default function Header() {
     const closeMenu = useCallback(() => setOpenMenu(false), []);
 
     useEffect(() => {
-        const handleScroll = () => {
-            if (window.scrollY > 80) setScroll(true);
-            else setScroll(false);
-        };
+        const handleScroll = () => setScroll(window.scrollY > 80);
 
         handleScroll();
 
@@ -34,23 +30,16 @@ export default function Header() {
 
     return (
         <>
-            {/* desktop: fixed top bar with navigation; mobile: only the logo above the hero */}
+            {/* desktop: fixed top bar with the same contacts and language picker as the mobile bottom bar;
+                mobile: only the logo above the hero */}
             <header className={!scroll ? css.header_wrapper : `${css.header_wrapper} ${css.scroll}`}>
                 <div className={css.logo} />
-                <div className={`${css.lang_switcher_wrapper} ${css.desktop_only}`}>
-                    <a
-                        className={css.insta_link}
-                        href={assets.instagramUrl}
-                        target={'_blank'}
-                        rel={'noreferrer'}
-                        aria-label={'Instagram'}
-                    >
-                        <FaInstagram size={'2em'} />
-                    </a>
-                    <LanguageSwitcher scroll={scroll} />
-                </div>
-                <div className={css.desktop_only}>
+                <div className={`${css.desktop_only} ${css.nav}`}>
                     <Menu />
+                </div>
+                <div className={`${css.desktop_only} ${css.controls}`}>
+                    <ContactLinks />
+                    <LanguagePicker placement={'bottom'} />
                 </div>
             </header>
             <MobileMenu open={openMenu} onClose={closeMenu} />

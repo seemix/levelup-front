@@ -1,5 +1,27 @@
+/* outlined button; ArrowUp uses the same look */
 .booking_button {
-    background-color: var(--orange);
-    min-height: 50px;
-    letter-spacing: 2px;
+    height: auto;
+    margin: 0;
+    padding: 8px 18px 7px;
+    border: 2px solid var(--light_gray);
+    border-radius: 8px;
+    background-color: rgba(var(--black_rgb), 0.15);
+    backdrop-filter: blur(2px);
+    color: var(--light_gray);
+    font-family: var(--font-jura), sans-serif;
+    font-size: clamp(20px, 6vw, 26px);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.1;
+    text-transform: uppercase;
+    transition:
+        color 0.2s ease-in-out,
+        border-color 0.2s ease-in-out;
+}
+
+@media (hover: hover) {
+    .booking_button:hover {
+        border-color: var(--orange);
+        color: var(--orange);
+    }
 }
