@@ -38,7 +38,7 @@ export default function Header() {
                     <Menu />
                 </div>
                 <div className={`${css.desktop_only} ${css.controls}`}>
-                    <LanguagePicker placement={'bottom'} />
+                    <LanguagePicker placement={'bottom'} transparent={!scroll} />
                     <ContactLinks />
                 </div>
             </header>

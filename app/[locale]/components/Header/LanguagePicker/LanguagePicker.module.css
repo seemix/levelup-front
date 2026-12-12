@@ -3,6 +3,11 @@
 }
 
 .toggle,
+.list.list_transparent {
+    background-color: rgba(var(--black_rgb), 0);
+    box-shadow: none;
+}
+
 .item {
     font-family: var(--font-jura), sans-serif;
     font-size: 17px;
@@ -45,6 +50,9 @@
     padding: 6px 0;
     list-style: none;
     background-color: var(--black);
+    transition:
+        background-color 0.4s ease-in-out,
+        box-shadow 0.4s ease-in-out;
 }
 
 .list_top {
