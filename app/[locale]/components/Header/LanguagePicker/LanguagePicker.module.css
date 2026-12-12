@@ -12,6 +12,14 @@
     color: var(--light_gray);
 }
 
+/* desktop header: a bit smaller; the mobile bar keeps the size above */
+@media screen and (min-width: 1025px) {
+    .toggle,
+    .item {
+        font-size: 15px;
+    }
+}
+
 .toggle {
     display: flex;
     align-items: center;

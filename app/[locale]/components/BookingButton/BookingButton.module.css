@@ -20,6 +20,13 @@
         border-color 0.2s ease-in-out;
 }
 
+/* desktop: smaller label; phones keep the size above */
+@media screen and (min-width: 768px) {
+    .booking_button {
+        font-size: 19px;
+    }
+}
+
 @media (hover: hover) {
     .booking_button:hover {
         border-color: var(--orange);
