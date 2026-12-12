@@ -34,12 +34,12 @@ export default function Header() {
                 mobile: only the logo above the hero */}
             <header className={!scroll ? css.header_wrapper : `${css.header_wrapper} ${css.scroll}`}>
                 <div className={css.logo} />
-                <div className={`${css.desktop_only} ${css.nav}`}>
+                <div className={css.desktop_only}>
                     <Menu />
                 </div>
                 <div className={`${css.desktop_only} ${css.controls}`}>
-                    <ContactLinks />
                     <LanguagePicker placement={'bottom'} />
+                    <ContactLinks />
                 </div>
             </header>
             <MobileMenu open={openMenu} onClose={closeMenu} />
