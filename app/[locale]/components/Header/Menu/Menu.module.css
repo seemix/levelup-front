@@ -12,7 +12,7 @@
     padding: 8px 0;
     font-family: var(--font-heading), var(--font-heading-fallback), sans-serif;
     font-size-adjust: var(--font-heading-adjust);
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 400;
     letter-spacing: 2px;
     text-transform: uppercase;
@@ -51,7 +51,7 @@
     }
 
     .nav_link {
-        font-size: 13px;
+        font-size: 12px;
         letter-spacing: 1px;
     }
 }
