@@ -56,12 +56,13 @@
 }
 
 .list_top {
-    bottom: calc(100% + 10px);
+    /* same step between the current language and the list as between list items */
+    bottom: calc(100% - 10px);
     box-shadow: 0 -3px 10px -3px rgba(255, 190, 11, 0.6);
 }
 
 .list_bottom {
-    top: calc(100% + 10px);
+    top: calc(100% - 10px);
     box-shadow: 0 3px 10px -3px rgba(255, 190, 11, 0.6);
 }
 
