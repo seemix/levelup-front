@@ -19,7 +19,7 @@
 
 /* transparent over the hero, filled once the page is scrolled */
 .header_wrapper.scroll {
-    background-color: var(--black);
+    background-color: rgba(var(--black_rgb), 0.95);
     box-shadow: 0 3px 10px -3px rgba(255, 190, 11, 1);
 }
 
@@ -45,7 +45,7 @@
         position: absolute;
         justify-content: center;
         height: 80px;
-        background-color: var(--black);
+        background-color: rgba(var(--black_rgb), 0.95);
         box-shadow: none;
     }
 

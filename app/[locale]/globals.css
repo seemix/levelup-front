@@ -106,7 +106,7 @@ section {
 }
 
 .card {
-    background-color: var(--black);
+    background-color: rgba(var(--black_rgb), 0.95);
     box-shadow: 10px 10px 15px -1px rgba(0, 0, 0, 0.87);
 }
 

@@ -54,7 +54,7 @@
     margin: 0;
     padding: 6px 0;
     list-style: none;
-    background-color: var(--black);
+    background-color: rgba(var(--black_rgb), 0.95);
     transition:
         background-color 0.4s ease-in-out,
         box-shadow 0.4s ease-in-out;
