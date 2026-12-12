@@ -31,11 +31,11 @@
     margin: 0 auto;
     background-size: cover;
     background-position: center;
-    transition: scale 0.4s ease-in-out;
+    transition: scale 0.4s ease-in-out, filter 0.4s ease-in-out;
 }
 
 .card_picture:hover {
-    filter: grayscale(0.9);
+    filter: sepia(0.9);
 }
 
 .image_container {
