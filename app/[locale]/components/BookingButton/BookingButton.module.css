@@ -8,9 +8,9 @@
     background-color: rgba(var(--black_rgb), 0.15);
     backdrop-filter: blur(2px);
     color: var(--light_gray);
-    font-family: var(--font-jura), sans-serif;
+    font-family: var(--font-heading), sans-serif;
     font-size: clamp(20px, 6vw, 26px);
-    font-weight: 700;
+    font-weight: 400;
     letter-spacing: 0.08em;
     line-height: 1.1;
     text-transform: uppercase;

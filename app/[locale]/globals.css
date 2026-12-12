@@ -46,7 +46,7 @@ h5 {
 
 h1,
 h2 {
-    font-family: var(--font-jura), sans-serif;
+    font-family: var(--font-heading), sans-serif;
 }
 
 h1 {
@@ -56,7 +56,7 @@ h1 {
 
 h2 {
     font-size: calc(28px + (32 - 28) * ((100vw - 767px) / (1920 - 767)));
-    font-weight: 700;
+    font-weight: 400;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     margin-bottom: 20px;
