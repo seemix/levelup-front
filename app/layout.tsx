@@ -1,4 +1,5 @@
-import { Inter, Jura, Oswald } from 'next/font/google';
+import { Inter, Oswald } from 'next/font/google';
+import localFont from 'next/font/local';
 
 import ScrollHandler from '@/app/[locale]/components/ScrollHandler/ScrollHandler';
 import Slider from '@/app/[locale]/components/Slider/Slider';
@@ -13,11 +14,15 @@ const inter = Inter({
     variable: '--font-inter',
 });
 
-const jura = Jura({
-    subsets: ['latin', 'cyrillic'],
-    weight: ['300', '400', '500', '600', '700'],
+// Etude Noire has Cyrillic, but no Ă/Ș/Ț — the browser takes those glyphs from the fallback
+const etudeNoire = localFont({
+    src: [
+        { path: './[locale]/fonts/Etude Noire Light.ttf', weight: '300', style: 'normal' },
+        { path: './[locale]/fonts/Etude Noire Regular.ttf', weight: '400', style: 'normal' },
+        { path: './[locale]/fonts/Etude Noire Medium.ttf', weight: '500', style: 'normal' },
+    ],
     display: 'swap',
-    variable: '--font-jura',
+    variable: '--font-heading',
 });
 
 const oswald = Oswald({
@@ -32,7 +37,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
     return (
         <html lang={'ru'}>
-            <body className={`${inter.variable} ${oswald.variable} ${jura.variable}`}>
+            <body className={`${inter.variable} ${oswald.variable} ${etudeNoire.variable}`}>
                 <ScrollHandler />
                 <Slider slides={docs} />
                 {children}
