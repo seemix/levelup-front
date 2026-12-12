@@ -24,7 +24,8 @@
     content: "";
     position: absolute;
     left: 0;
-    bottom: 2px;
+    /* the line is drawn well below the text, near the bottom of the header */
+    bottom: -14px;
     width: 100%;
     height: 2px;
     background-color: var(--orange);

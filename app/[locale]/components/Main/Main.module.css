@@ -21,7 +21,7 @@
     align-items: center;
     justify-content: space-between;
     box-sizing: border-box;
-    padding: calc(96px + 14dvh) 16px 12dvh;
+    padding: calc(80px + 14dvh) 16px 12dvh;
 }
 
 @media screen and (max-width: 1024px) {
