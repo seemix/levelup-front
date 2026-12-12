@@ -1,6 +1,6 @@
 .footer {
     width: 100%;
-    background: var(--black);
+    background: rgba(var(--black_rgb), 0.95);
     display: flex;
     justify-content: space-evenly;
     padding: 30px;
