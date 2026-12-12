@@ -10,7 +10,7 @@
     position: relative;
     display: block;
     padding: 8px 0;
-    font-family: var(--font-heading), sans-serif;
+    font-family: var(--font-heading), var(--font-heading-fallback), sans-serif;
     font-size: 15px;
     font-weight: 400;
     letter-spacing: 2px;

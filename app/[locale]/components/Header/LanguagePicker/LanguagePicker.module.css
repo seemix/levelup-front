@@ -9,7 +9,7 @@
 }
 
 .item {
-    font-family: var(--font-heading), sans-serif;
+    font-family: var(--font-heading), var(--font-heading-fallback), sans-serif;
     font-size: 17px;
     font-weight: 400;
     letter-spacing: 3px;

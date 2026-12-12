@@ -35,10 +35,10 @@
     display: block;
     padding: 14px 0;
     border-bottom: 1px solid rgba(244, 244, 244, 0.12);
-    font-family: var(--font-heading), sans-serif;
-    font-size: 22px;
+    font-family: var(--font-heading), var(--font-heading-fallback), sans-serif;
+    font-size: 19px;
     font-weight: 400;
-    letter-spacing: 3px;
+    letter-spacing: 1px;
     text-align: right;
     text-transform: uppercase;
     color: var(--light_gray);
